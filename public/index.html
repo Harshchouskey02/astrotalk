@@ -514,14 +514,33 @@
 
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = reader.result;
-          const base64 = result.split(",")[1];
-          resolve(base64);
+        if (!file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = () => resolve({ base64: reader.result.split(",")[1], mimeType: file.type || "application/pdf" });
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          return;
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxDim = 1400;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const scale = maxDim / Math.max(width, height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          resolve({ base64: dataUrl.split(",")[1], mimeType: "image/jpeg" });
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        img.onerror = reject;
+        img.src = url;
       });
     }
 
@@ -530,13 +549,13 @@
       if (!file) return;
       showStatus("loading", "⏳ बायोडाटा से जानकारी पढ़ी जा रही है, कृपया प्रतीक्षा करें...");
       try {
-        const imageBase64 = await fileToBase64(file);
+        const { base64: imageBase64, mimeType } = await fileToBase64(file);
         const res = await fetch("/api/extract", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             imageBase64,
-            mimeType: file.type || "image/jpeg",
+            mimeType,
           }),
         });
         const data = await res.json();

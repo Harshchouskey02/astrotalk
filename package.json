@@ -4,7 +4,7 @@
   "private": true,
   "description": "Simple Hindi Kundli Matching web app using Gemini Vision and Ashtakoota Guna Milan",
   "scripts": {
-    "start": "node server.js"
+    "dev:local": "node local-server.js"
   },
   "engines": {
     "node": ">=20.0.0"
