@@ -512,8 +512,15 @@
     });
 
     function showStatus(type, msg) {
+      statusMsg.style.display = "";
       statusMsg.className = `status-msg ${type}`;
       statusMsg.textContent = msg;
+    }
+
+    function hideStatus() {
+      statusMsg.style.display = "";
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
     }
 
     function fileToBase64(file) {
@@ -608,7 +615,7 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "मिलान करने में समस्या आई।");
 
-        statusMsg.style.display = "none";
+        hideStatus();
         renderResult(data);
       } catch (err) {
         showStatus("error", "❌ " + err.message);
@@ -625,11 +632,6 @@
       document.getElementById("scoreLabel").textContent = `${label} (36 में से ${data.totalGunas} गुण)`;
 
       const badges = [];
-      if (data.boy.isManglik) {
-        badges.push(`<span class="pill warn">⚠️ लड़का मांगलिक है</span>`);
-      } else {
-        badges.push(`<span class="pill good">✅ लड़का मांगलिक नहीं है</span>`);
-      }
       if (data.girl.isManglik) {
         badges.push(`<span class="pill warn">⚠️ लड़की मांगलिक है</span>`);
       } else {
@@ -667,7 +669,7 @@
       document.getElementById("girlTime").value = "";
       document.getElementById("girlPlace").value = "";
       biodataFile.value = "";
-      statusMsg.style.display = "none";
+      hideStatus();
       resultCard.style.display = "none";
       biodataFile.closest("section").scrollIntoView({ behavior: "smooth" });
     });
