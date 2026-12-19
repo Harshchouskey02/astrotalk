@@ -373,7 +373,6 @@
           <div class="subtitle">आसान हिंदी कुंडली जांच</div>
         </div>
       </div>
-      <button class="settings-btn" id="openSettingsBtn" type="button">⚙️ API सेटिंग</button>
     </header>
 
     <!-- Constant Boy Profile -->
@@ -387,15 +386,31 @@
         <input type="text" id="boyName" value="Adarsh Chouksey" />
         <div class="chips" id="nameChips">
           <button type="button" class="chip active" data-name="Adarsh Chouksey">Adarsh Chouksey</button>
-          <button type="button" class="chip" data-name="Kisan">Kisan</button>
-          <button type="button" class="chip" data-name="Sunny">Sunny</button>
+          <button type="button" class="chip" data-name="Kisan Chouksey">Kisan Chouksey</button>
+          <button type="button" class="chip" data-name="Sunny Chouksey">Sunny Chouksey</button>
         </div>
       </div>
-      <div class="boy-details">
-        <strong>जन्म तिथि:</strong> 07-01-1993 &nbsp;|&nbsp;
-        <strong>समय:</strong> 07:47 AM<br />
-        <strong>स्थान:</strong> Jabalpur, Madhya Pradesh
-      </div>
+      <details class="boy-details">
+        <summary style="font-size: 14px; font-weight: 600; color: #4b5563;">
+          07-01-1993 &nbsp;|&nbsp; 07:47 AM &nbsp;|&nbsp; Jabalpur, Madhya Pradesh (बदलें)
+        </summary>
+        <div style="margin-top: 10px;">
+          <div class="grid-2">
+            <div class="field">
+              <label for="boyDob">जन्म तिथि (DD-MM-YYYY)</label>
+              <input type="text" id="boyDob" value="07-01-1993" />
+            </div>
+            <div class="field">
+              <label for="boyTime">जन्म समय (AM/PM)</label>
+              <input type="text" id="boyTime" value="07:47 AM" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="boyPlace">जन्म स्थान (शहर, राज्य)</label>
+            <input type="text" id="boyPlace" value="Jabalpur, Madhya Pradesh" />
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Girl Biodata Upload -->
@@ -469,56 +484,16 @@
     </section>
   </div>
 
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <div class="card-title" style="margin-bottom: 8px;">
-        <span>⚙️ Gemini API सेटिंग</span>
-      </div>
-      <p style="font-size: 14px; color: #4b5563; margin-top: 0;">
-        बायोडाटा फोटो से जानकारी पढ़ने के लिए अपनी फ्री Gemini API Key यहाँ डालें (Google AI Studio से मिलती है):
-      </p>
-      <div class="field">
-        <label for="apiKeyInput">Gemini API Key</label>
-        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
-      </div>
-      <div style="display: flex; gap: 10px;">
-        <button type="button" class="btn-primary" id="saveSettingsBtn" style="margin-top:0;">सेव करें</button>
-        <button type="button" class="settings-btn" id="closeSettingsBtn" style="flex:0 0 auto;">बंद करें</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const CONSTANT_BOY = {
-      dob: "07-01-1993",
-      time: "07:47 AM",
-      place: "Jabalpur, Madhya Pradesh",
-    };
-
     const boyNameInput = document.getElementById("boyName");
+    const boyDobInput = document.getElementById("boyDob");
+    const boyTimeInput = document.getElementById("boyTime");
+    const boyPlaceInput = document.getElementById("boyPlace");
     const chips = document.querySelectorAll(".chip");
     const biodataFile = document.getElementById("biodataFile");
     const statusMsg = document.getElementById("statusMsg");
     const matchBtn = document.getElementById("matchBtn");
     const resultCard = document.getElementById("resultCard");
-
-    const settingsModal = document.getElementById("settingsModal");
-    const apiKeyInput = document.getElementById("apiKeyInput");
-
-    apiKeyInput.value = localStorage.getItem("gemini_api_key") || "";
-
-    document.getElementById("openSettingsBtn").onclick = () => {
-      settingsModal.style.display = "grid";
-    };
-    document.getElementById("closeSettingsBtn").onclick = () => {
-      settingsModal.style.display = "none";
-    };
-    document.getElementById("saveSettingsBtn").onclick = () => {
-      localStorage.setItem("gemini_api_key", apiKeyInput.value.trim());
-      settingsModal.style.display = "none";
-      showStatus("success", "API Key सेव हो गई है ✅");
-    };
 
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -562,7 +537,6 @@
           body: JSON.stringify({
             imageBase64,
             mimeType: file.type || "image/jpeg",
-            apiKey: localStorage.getItem("gemini_api_key") || "",
           }),
         });
         const data = await res.json();
@@ -596,7 +570,9 @@
           body: JSON.stringify({
             boy: {
               name: boyNameInput.value.trim() || "Adarsh Chouksey",
-              ...CONSTANT_BOY,
+              dob: boyDobInput.value.trim() || "07-01-1993",
+              time: boyTimeInput.value.trim() || "07:47 AM",
+              place: boyPlaceInput.value.trim() || "Jabalpur, Madhya Pradesh",
             },
             girl: {
               name: document.getElementById("girlName").value.trim() || "लड़की",
@@ -604,7 +580,6 @@
               time: document.getElementById("girlTime").value.trim(),
               place: document.getElementById("girlPlace").value.trim() || "India",
             },
-            apiKey: localStorage.getItem("gemini_api_key") || "",
           }),
         });
         const data = await res.json();
