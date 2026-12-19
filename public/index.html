@@ -313,11 +313,11 @@
     .koota-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
+      font-size: 17px;
     }
 
     .koota-table th, .koota-table td {
-      padding: 8px 10px;
+      padding: 11px 10px;
       border-bottom: 1px solid #f3f4f6;
       text-align: left;
     }
@@ -479,8 +479,12 @@
           </thead>
           <tbody id="kootaBody"></tbody>
         </table>
-        <div id="rashiDetails" style="margin-top: 10px; font-size: 13px; color: #4b5563;"></div>
+        <div id="rashiDetails" style="margin-top: 12px; font-size: 15px; line-height: 1.7; color: #374151;"></div>
       </details>
+
+      <button type="button" class="btn-primary" id="resetBtn" style="margin-top: 16px; background: linear-gradient(135deg, #d97706, #b45309);">
+        🔄 दूसरी कुंडली मिलाएं
+      </button>
     </section>
   </div>
 
@@ -651,6 +655,17 @@
       resultCard.style.display = "block";
       resultCard.scrollIntoView({ behavior: "smooth" });
     }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("girlName").value = "";
+      document.getElementById("girlDob").value = "";
+      document.getElementById("girlTime").value = "";
+      document.getElementById("girlPlace").value = "";
+      biodataFile.value = "";
+      statusMsg.style.display = "none";
+      resultCard.style.display = "none";
+      biodataFile.closest("section").scrollIntoView({ behavior: "smooth" });
+    });
   </script>
 </body>
 </html>
