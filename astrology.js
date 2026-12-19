@@ -238,8 +238,8 @@ function getAscendantSidereal(jd, latDeg, lonDeg, ayanamsa) {
   const eps = (23.4392911 - 0.0130042 * T) * DEG2RAD;
   const lat = latDeg * DEG2RAD;
 
-  const y = -Math.cos(lst);
-  const x = Math.sin(lst) * Math.cos(eps) + Math.tan(lat) * Math.sin(eps);
+  const y = Math.cos(lst);
+  const x = -(Math.sin(lst) * Math.cos(eps) + Math.tan(lat) * Math.sin(eps));
   const tropAsc = norm360(Math.atan2(y, x) * RAD2DEG);
   return norm360(tropAsc - ayanamsa);
 }
