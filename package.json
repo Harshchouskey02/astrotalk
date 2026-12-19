@@ -1,0 +1,12 @@
+{
+  "name": "kundli-matching-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple Hindi Kundli Matching web app using Gemini Vision and Ashtakoota Guna Milan",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

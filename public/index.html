@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>शुभ कुंडली मिलान</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffaf0;
+      --card: #ffffff;
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #f3e8d2;
+      --good: #15803d;
+      --good-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #fff7e6 0%, #fffaf0 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dc2626, #d97706);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.2);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: #7f1d1d;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .settings-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(127, 29, 29, 0.05);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .boy-badge {
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: #92400e;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .boy-details {
+      font-size: 14px;
+      color: #4b5563;
+      background: #fffdf7;
+      border: 1px dashed #e5d5b5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .upload-box {
+      border: 2.5px dashed #d97706;
+      background: linear-gradient(180deg, #fffbeb 0%, #fff7ed 100%);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .upload-box:active {
+      transform: scale(0.99);
+    }
+
+    .upload-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .upload-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #9a3412;
+      margin-bottom: 4px;
+    }
+
+    .upload-sub {
+      font-size: 13px;
+      color: #78350f;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.25);
+      margin-top: 6px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .status-msg.loading { display: block; background: #eff6ff; color: #1d4ed8; }
+    .status-msg.error { display: block; background: var(--bad-bg); color: var(--bad); }
+    .status-msg.success { display: block; background: var(--good-bg); color: var(--good); }
+
+    /* Result Card */
+    .result-card {
+      display: none;
+      border: 2px solid #f59e0b;
+      background: #fff;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 16px 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      margin-bottom: 14px;
+    }
+
+    .score-number {
+      font-size: 42px;
+      font-weight: 800;
+      color: #991b1b;
+      line-height: 1.1;
+    }
+
+    .score-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: #78350f;
+      margin-top: 4px;
+    }
+
+    .badges-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pill.good { background: var(--good-bg); color: var(--good); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn); }
+    .pill.bad { background: var(--bad-bg); color: var(--bad); }
+
+    .summary-box {
+      background: #fffdf9;
+      border-left: 4px solid var(--primary);
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #1f2937;
+      margin-bottom: 14px;
+    }
+
+    .koota-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .koota-table th, .koota-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f3f4f6;
+      text-align: left;
+    }
+
+    .koota-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .koota-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #7f1d1d;
+      font-size: 15px;
+      padding: 6px 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    @media (max-width: 440px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🕉️</div>
+        <div>
+          <h1>शुभ कुंडली मिलान</h1>
+          <div class="subtitle">आसान हिंदी कुंडली जांच</div>
+        </div>
+      </div>
+      <button class="settings-btn" id="openSettingsBtn" type="button">⚙️ API सेटिंग</button>
+    </header>
+
+    <!-- Constant Boy Profile -->
+    <section class="card">
+      <div class="card-title">
+        <span>👨 लड़के की जानकारी</span>
+        <span class="boy-badge">पहले से सेव</span>
+      </div>
+      <div class="field" style="margin-bottom: 6px;">
+        <label for="boyName">लड़के का नाम (यहाँ से बदल सकते हैं)</label>
+        <input type="text" id="boyName" value="Adarsh Chouksey" />
+        <div class="chips" id="nameChips">
+          <button type="button" class="chip active" data-name="Adarsh Chouksey">Adarsh Chouksey</button>
+          <button type="button" class="chip" data-name="Kisan">Kisan</button>
+          <button type="button" class="chip" data-name="Sunny">Sunny</button>
+        </div>
+      </div>
+      <div class="boy-details">
+        <strong>जन्म तिथि:</strong> 07-01-1993 &nbsp;|&nbsp;
+        <strong>समय:</strong> 07:47 AM<br />
+        <strong>स्थान:</strong> Jabalpur, Madhya Pradesh
+      </div>
+    </section>
+
+    <!-- Girl Biodata Upload -->
+    <section class="card">
+      <div class="card-title">
+        <span>👩 लड़की का बायोडाटा</span>
+      </div>
+
+      <label class="upload-box" for="biodataFile">
+        <div class="upload-icon">📸</div>
+        <div class="upload-text">लड़की का बायोडाटा अपलोड करें</div>
+        <div class="upload-sub">फोटो, WhatsApp स्क्रीनशॉट या PDF चुनें — AI अपने आप विवरण भर देगा</div>
+        <input type="file" id="biodataFile" accept="image/*,application/pdf" style="display:none" />
+      </label>
+
+      <div id="statusMsg" class="status-msg"></div>
+
+      <div style="margin-top: 16px;">
+        <div class="field">
+          <label for="girlName">लड़की का नाम</label>
+          <input type="text" id="girlName" placeholder="जैसे: प्रिया शर्मा" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="girlDob">जन्म तिथि (DD-MM-YYYY)</label>
+            <input type="text" id="girlDob" placeholder="जैसे: 15-08-1996" />
+          </div>
+          <div class="field">
+            <label for="girlTime">जन्म समय (AM/PM)</label>
+            <input type="text" id="girlTime" placeholder="जैसे: 10:30 AM" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="girlPlace">जन्म स्थान (शहर, राज्य)</label>
+          <input type="text" id="girlPlace" placeholder="जैसे: Indore, Madhya Pradesh" />
+        </div>
+
+        <button type="button" class="btn-primary" id="matchBtn">कुंडली मिलाएं ✨</button>
+      </div>
+    </section>
+
+    <!-- Result Section -->
+    <section class="card result-card" id="resultCard">
+      <div class="card-title">
+        <span>📜 कुंडली मिलान परिणाम</span>
+      </div>
+
+      <div class="score-hero">
+        <div class="score-number" id="scoreNumber">0 / 36</div>
+        <div class="score-label" id="scoreLabel">गुण मिलान</div>
+      </div>
+
+      <div class="badges-row" id="badgesRow"></div>
+
+      <div class="summary-box" id="summaryBox"></div>
+
+      <details>
+        <summary>📊 सभी 8 गुणों का पूरा विवरण देखें</summary>
+        <table class="koota-table" style="margin-top: 8px;">
+          <thead>
+            <tr>
+              <th>कूट</th>
+              <th>अधिकतम</th>
+              <th style="text-align:right">प्राप्त</th>
+            </tr>
+          </thead>
+          <tbody id="kootaBody"></tbody>
+        </table>
+        <div id="rashiDetails" style="margin-top: 10px; font-size: 13px; color: #4b5563;"></div>
+      </details>
+    </section>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="card-title" style="margin-bottom: 8px;">
+        <span>⚙️ Gemini API सेटिंग</span>
+      </div>
+      <p style="font-size: 14px; color: #4b5563; margin-top: 0;">
+        बायोडाटा फोटो से जानकारी पढ़ने के लिए अपनी फ्री Gemini API Key यहाँ डालें (Google AI Studio से मिलती है):
+      </p>
+      <div class="field">
+        <label for="apiKeyInput">Gemini API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="btn-primary" id="saveSettingsBtn" style="margin-top:0;">सेव करें</button>
+        <button type="button" class="settings-btn" id="closeSettingsBtn" style="flex:0 0 auto;">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONSTANT_BOY = {
+      dob: "07-01-1993",
+      time: "07:47 AM",
+      place: "Jabalpur, Madhya Pradesh",
+    };
+
+    const boyNameInput = document.getElementById("boyName");
+    const chips = document.querySelectorAll(".chip");
+    const biodataFile = document.getElementById("biodataFile");
+    const statusMsg = document.getElementById("statusMsg");
+    const matchBtn = document.getElementById("matchBtn");
+    const resultCard = document.getElementById("resultCard");
+
+    const settingsModal = document.getElementById("settingsModal");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+
+    apiKeyInput.value = localStorage.getItem("gemini_api_key") || "";
+
+    document.getElementById("openSettingsBtn").onclick = () => {
+      settingsModal.style.display = "grid";
+    };
+    document.getElementById("closeSettingsBtn").onclick = () => {
+      settingsModal.style.display = "none";
+    };
+    document.getElementById("saveSettingsBtn").onclick = () => {
+      localStorage.setItem("gemini_api_key", apiKeyInput.value.trim());
+      settingsModal.style.display = "none";
+      showStatus("success", "API Key सेव हो गई है ✅");
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        boyNameInput.value = chip.dataset.name;
+      });
+    });
+
+    boyNameInput.addEventListener("input", () => {
+      chips.forEach((c) => c.classList.toggle("active", c.dataset.name === boyNameInput.value.trim()));
+    });
+
+    function showStatus(type, msg) {
+      statusMsg.className = `status-msg ${type}`;
+      statusMsg.textContent = msg;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = reader.result;
+          const base64 = result.split(",")[1];
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    biodataFile.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      showStatus("loading", "⏳ बायोडाटा से जानकारी पढ़ी जा रही है, कृपया प्रतीक्षा करें...");
+      try {
+        const imageBase64 = await fileToBase64(file);
+        const res = await fetch("/api/extract", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            imageBase64,
+            mimeType: file.type || "image/jpeg",
+            apiKey: localStorage.getItem("gemini_api_key") || "",
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "बायोडाटा पढ़ने में समस्या आई।");
+
+        if (data.name) document.getElementById("girlName").value = data.name;
+        if (data.dob) document.getElementById("girlDob").value = data.dob;
+        if (data.time) document.getElementById("girlTime").value = data.time;
+        if (data.place) document.getElementById("girlPlace").value = data.place;
+
+        showStatus("success", "✅ बायोडाटा की जानकारी भर दी गई है! अब 'कुंडली मिलाएं' दबाएं।");
+      } catch (err) {
+        showStatus("error", "❌ " + err.message);
+      }
+    });
+
+    matchBtn.addEventListener("click", async () => {
+      const girlDob = document.getElementById("girlDob").value.trim();
+      if (!girlDob) {
+        showStatus("error", "कृपया लड़की की जन्म तिथि (DOB) भरें या बायोडाटा अपलोड करें।");
+        return;
+      }
+
+      matchBtn.disabled = true;
+      showStatus("loading", "⏳ कुंडली का मिलान किया जा रहा है...");
+
+      try {
+        const res = await fetch("/api/match", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            boy: {
+              name: boyNameInput.value.trim() || "Adarsh Chouksey",
+              ...CONSTANT_BOY,
+            },
+            girl: {
+              name: document.getElementById("girlName").value.trim() || "लड़की",
+              dob: girlDob,
+              time: document.getElementById("girlTime").value.trim(),
+              place: document.getElementById("girlPlace").value.trim() || "India",
+            },
+            apiKey: localStorage.getItem("gemini_api_key") || "",
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "मिलान करने में समस्या आई।");
+
+        statusMsg.style.display = "none";
+        renderResult(data);
+      } catch (err) {
+        showStatus("error", "❌ " + err.message);
+      } finally {
+        matchBtn.disabled = false;
+      }
+    });
+
+    function renderResult(data) {
+      document.getElementById("scoreNumber").textContent = `${data.totalGunas} / ${data.maxGunas}`;
+      let label = "मिलान सामान्य / कम है";
+      if (data.totalGunas >= 24) label = "उत्तम मिलान 🌟";
+      else if (data.totalGunas >= 18) label = "अच्छा मिलान 👍";
+      document.getElementById("scoreLabel").textContent = `${label} (36 में से ${data.totalGunas} गुण)`;
+
+      const badges = [];
+      if (data.girl.isManglik) {
+        badges.push(`<span class="pill warn">⚠️ लड़की मांगलिक है</span>`);
+      } else {
+        badges.push(`<span class="pill good">✅ लड़की मांगलिक नहीं है</span>`);
+      }
+      if (data.nadiDosha) {
+        badges.push(`<span class="pill bad">नाड़ी दोष</span>`);
+      }
+      if (data.bhakootDosha) {
+        badges.push(`<span class="pill bad">भकूट दोष</span>`);
+      }
+      document.getElementById("badgesRow").innerHTML = badges.join("");
+
+      document.getElementById("summaryBox").textContent = data.summary;
+
+      document.getElementById("kootaBody").innerHTML = data.kootas
+        .map(
+          (k) => `<tr><td>${k.name}</td><td>${k.max}</td><td>${k.score}</td></tr>`
+        )
+        .join("");
+
+      document.getElementById("rashiDetails").innerHTML = `
+        <strong>${data.boy.name}:</strong> ${data.boy.rashi} राशि, ${data.boy.nakshatra} नक्षत्र<br/>
+        <strong>${data.girl.name}:</strong> ${data.girl.rashi} राशि, ${data.girl.nakshatra} नक्षत्र
+        ${data.girl.timeEstimated ? "<br/><em>नोट: जन्म समय न होने के कारण दोपहर 12:00 बजे के आधार पर गणना की गई है।</em>" : ""}
+      `;
+
+      resultCard.style.display = "block";
+      resultCard.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
