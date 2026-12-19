@@ -625,6 +625,11 @@
       document.getElementById("scoreLabel").textContent = `${label} (36 में से ${data.totalGunas} गुण)`;
 
       const badges = [];
+      if (data.boy.isManglik) {
+        badges.push(`<span class="pill warn">⚠️ लड़का मांगलिक है</span>`);
+      } else {
+        badges.push(`<span class="pill good">✅ लड़का मांगलिक नहीं है</span>`);
+      }
       if (data.girl.isManglik) {
         badges.push(`<span class="pill warn">⚠️ लड़की मांगलिक है</span>`);
       } else {
